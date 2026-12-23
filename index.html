@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Buku Pop-Up Interaktif</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="app">
+    <header class="kepala">
+      <div>
+        <h1 id="judul"></h1>
+        <ul id="identitas" class="identitas"></ul>
+      </div>
+      <div class="alat">
+        <button type="button" id="btn-ulang" class="alat-btn" aria-label="Putar ulang animasi halaman ini" title="Putar ulang (R)">
+          <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/></svg>
+        </button>
+        <button type="button" id="btn-suara" class="alat-btn" aria-label="Matikan suara" title="Suara (M)">
+          <svg viewBox="0 0 24 24" class="ik-on"><path d="M3 9v6h4l5 5V4L7 9H3zm13.500 3A4.500 4.500 0 0 0 14 8v8a4.500 4.500 0 0 0 2.500-4zM14 3.200v2.100a7 7 0 0 1 0 13.400v2.100a9 9 0 0 0 0-17.600z"/></svg>
+          <svg viewBox="0 0 24 24" class="ik-off"><path d="M3 9v6h4l5 5V4L7 9H3zm18.300.1-1.4-1.400L17 10.600l-2.900-2.900-1.4 1.400 2.9 2.9-2.9 2.900 1.4 1.400 2.9-2.9 2.900 2.900 1.400-1.400-2.900-2.900z"/></svg>
+        </button>
+        <button type="button" id="btn-penuh" class="alat-btn" aria-label="Layar penuh" title="Layar penuh (F)">
+          <svg viewBox="0 0 24 24"><path d="M4 4h6v2H6v4H4V4zm10 0h6v6h-2V6h-4V4zM4 14h2v4h4v2H4v-6zm14 0h2v6h-6v-2h4v-4z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="panggung">
+      <button type="button" id="btn-kiri" class="panah kiri" aria-label="Halaman sebelumnya">
+        <svg viewBox="0 0 24 24"><path d="M15.500 4 7.500 12l8 8 2-2-6-6 6-6z"/></svg>
+      </button>
+      <div class="buku" id="buku">
+        <video class="lapis" playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+        <video class="lapis" playsinline preload="auto" disablepictureinpicture tabindex="-1"></video>
+        <p id="pesan" class="pesan" role="alert" hidden></p>
+      </div>
+      <button type="button" id="btn-kanan" class="panah kanan" aria-label="Halaman berikutnya">
+        <svg viewBox="0 0 24 24"><path d="M8.500 4l8 8-8 8-2-2 6-6-6-6z"/></svg>
+      </button>
+    </section>
+
+    <footer class="kaki">
+      <p id="status" class="status" aria-live="polite"></p>
+      <nav id="indikator" class="indikator" aria-label="Daftar halaman"></nav>
+      <p id="pembuat" class="pembuat"></p>
+    </footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

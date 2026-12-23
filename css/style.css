@@ -1,0 +1,70 @@
+:root{--utama:#6b3fc4;--gelap:#43238a;--aksen:#ffd23f;--teks:#2c1a5c;--latar:#f3d9ae;--rw:16;--rh:9}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--latar);color:var(--teks);overflow:hidden}
+#app{height:100vh;height:100dvh;display:flex;flex-direction:column;gap:8px;
+  padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));
+  background:var(--latar) center/cover no-repeat}
+#app.penuh-semu{position:fixed;inset:0;z-index:99}
+
+.kepala,.kaki{background:rgba(255,255,255,.9);border-radius:16px;box-shadow:0 4px 14px rgba(60,30,10,.18)}
+.kepala{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px}
+h1{font-size:clamp(1rem,2.4vw,1.5rem);line-height:1.2}
+.identitas{display:flex;flex-wrap:wrap;gap:4px 6px;list-style:none;margin-top:4px}
+.identitas li{font-size:.75rem;font-weight:700;background:#eee7fb;border-radius:99px;padding:2px 9px}
+.alat{display:flex;gap:8px;flex:none}
+
+button{font:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--aksen);outline-offset:3px}
+button svg{fill:#fff;width:55%;height:55%}
+.alat-btn,.panah{display:grid;place-items:center;border-radius:50%;flex:none;
+  background:radial-gradient(circle at 35% 28%,rgba(255,255,255,.45),rgba(255,255,255,0) 55%),var(--utama);
+  transition:transform .15s,box-shadow .15s,filter .15s}
+.alat-btn{width:42px;height:42px;box-shadow:0 4px 0 var(--gelap)}
+.panah{width:clamp(48px,6.5vw,76px);aspect-ratio:1;box-shadow:0 7px 0 var(--gelap),0 12px 18px rgba(0,0,0,.28)}
+button:not(:disabled):hover{filter:brightness(1.12);transform:translateY(-2px)}
+.alat-btn:not(:disabled):active{transform:translateY(3px);box-shadow:0 1px 0 var(--gelap)}
+.panah:not(:disabled):active{transform:translateY(5px);box-shadow:0 2px 0 var(--gelap),0 5px 9px rgba(0,0,0,.28)}
+button:disabled{opacity:.35;cursor:default}
+#btn-suara .ik-off,#btn-suara.bisu .ik-on{display:none}
+#btn-suara.bisu .ik-off{display:block}
+
+/* Panggung: tombol berada di LUAR video sehingga tidak menutupi isi */
+.panggung{flex:1;min-height:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;
+  grid-template-areas:"kiri buku kanan";align-items:center;justify-items:center;gap:clamp(8px,1.6vw,22px);
+  container-type:size}
+.kiri{grid-area:kiri}.kanan{grid-area:kanan}
+.buku{grid-area:buku;position:relative;aspect-ratio:var(--rw)/var(--rh);
+  width:min(100%, calc((100cqh - 16px) * var(--rw) / var(--rh)));
+  border-radius:14px;overflow:hidden;background:var(--latar);
+  box-shadow:0 0 0 6px #fff,0 18px 40px rgba(50,25,5,.4)}
+.lapis{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none}
+.lapis.tampil{opacity:1;z-index:1}
+.pesan{position:absolute;left:5%;right:5%;bottom:6%;z-index:3;background:#fff;color:#8a1c1c;
+  padding:10px 14px;border-radius:10px;font-weight:700;font-size:.9rem;text-align:center}
+
+.kaki{padding:6px 10px;text-align:center}
+.status{font-weight:800;font-size:.95rem}
+.indikator{display:flex;gap:6px;overflow-x:auto;padding:6px 2px 4px;justify-content:safe center;scrollbar-width:thin}
+.indikator button{flex:none;font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--teks);
+  background:#eee7fb;border-radius:99px;padding:6px 12px}
+.indikator button[aria-current="page"]{background:var(--aksen);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.pembuat{font-size:.72rem;opacity:.75}
+.pembuat:empty{display:none}
+
+/* Ponsel/tablet tegak: tombol pindah ke bawah buku */
+@media (orientation:portrait){
+  .panggung{grid-template-columns:auto auto;grid-template-areas:"buku buku" "kiri kanan";
+    grid-template-rows:auto auto;align-content:center;justify-content:center;column-gap:48px;row-gap:24px}
+  .buku{width:min(calc(100cqw - 12px), calc((100cqh - 120px) * var(--rw) / var(--rh)))}
+  .panah{width:64px}
+}
+/* Ponsel mendatar: hemat tinggi layar */
+@media (orientation:landscape) and (max-height:520px){
+  #app{gap:5px;padding-top:5px;padding-bottom:5px}
+  .kepala{padding:3px 10px}.identitas,.status,.pembuat{display:none}
+  .alat-btn{width:32px;height:32px}
+  .kaki{padding:0 8px}.indikator button{padding:3px 9px;font-size:.65rem}
+}
+@media (prefers-reduced-motion:reduce){button{transition:none}}

@@ -1,0 +1,41 @@
+PANDUAN SINGKAT - BUKU POP-UP INTERAKTIF
+========================================
+
+MENJALANKAN
+1. Ekstrak (unzip) seluruh folder. Jangan membuka langsung dari dalam ZIP.
+2. Klik dua kali index.html (disarankan Chrome atau Edge). Tidak perlu internet.
+
+TOMBOL
+  Panah kanan / tombol keyboard →   : halaman berikutnya (video diputar)
+  Klik kanan lagi saat video jalan  : lewati animasi
+  Panah kiri / ←                    : halaman sebelumnya (gambar diam, tanpa animasi)
+  Nama halaman di bawah             : lompat ke halaman (tanpa animasi)
+  Putar ulang (R), Suara (M), Layar penuh (F)
+  Ponsel: bisa juga digeser (swipe) pada buku.
+
+PONSEL / TABLET
+  Paling mudah: unggah seluruh folder ke hosting web statis, lalu bagikan tautannya.
+  Membuka index.html dari penyimpanan ponsel sering diblokir, terutama di iPhone.
+
+MEMBUAT BUKU UNTUK MATA PELAJARAN LAIN
+1. Salin folder ini, ganti namanya, misalnya JUDUL_BUKU_INTERACTIVE_POPUP_BOOK.
+2. Masukkan video baru (MP4, codec H.264 + AAC) ke folder media.
+   Beri nama berurutan tanpa spasi: 01_sampul.mp4, 02_hal2.mp4, dst.
+3. Buka config.js dengan Notepad, ubah judul, mata pelajaran, topik, kelas, fase,
+   semester, jenjang, pembuat, warna, font, latar, dan rasio.
+4. Ubah daftar "halaman": satu baris untuk satu video, sesuai urutan.
+     { video: "media/02_hal2.mp4", judul: "Nama Halaman" },
+   Tambah/hapus baris = jumlah halaman dan video otomatis menyesuaikan.
+   Baris penutup diberi  sampulBelakang: true.
+5. Simpan, lalu refresh browser.
+
+CATATAN VIDEO
+- Sampul depan = frame pertama video baris pertama.
+- Setiap halaman = frame terakhir videonya, jadi akhiri video pada halaman yang utuh.
+- Agar perpindahan mulus, awal video berikutnya sama dengan akhir video sebelumnya.
+- Punya video mundur? Tambahkan  videoMundur: "media/nama.mp4"  pada baris halaman
+  asalnya.
+
+JIKA BERMASALAH
+- Layar berisi pesan "config.js tidak terbaca": periksa tanda koma dan tanda kutip.
+- Pesan "Video tidak dapat diputar": periksa nama file (huruf besar/kecil harus sama).
